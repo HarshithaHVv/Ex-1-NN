@@ -1,5 +1,5 @@
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME</H3> Harshitha HV
+<H3>ENTER YOUR REGISTER NO.</H3> 212225230098
 <H3>EX. NO.1</H3>
 <H3>DATE</H3>
 <H1 ALIGN =CENTER> Introduction to Kaggle and Data preprocessing</H1>
@@ -37,11 +37,52 @@ STEP 5:Normalizing the data<BR>
 STEP 6:Splitting the data into test and train<BR>
 
 ##  PROGRAM:
-TYPE YOUR CODE HERE
+```
+import pandas as pd
+import io
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.model_selection import train_test_split
+
+df=pd.read_csv(r"/content/Churn_Modelling.csv")
+print(df)
+
+x=df.iloc[:,:-1].values
+print(x)
+
+y=df.iloc[:,-1].values
+print(y)
+
+print(df.isnull().sum())
+
+df.fillna(df.mean(numeric_only=True).round(1), inplace=True)
+print(df.isnull().sum())
+y=df.iloc[:,-1].values
+print(y)
+
+df.duplicated()
+
+print(df['EstimatedSalary'].describe())
+
+# Select only numeric columns for scaling
+numeric_cols = df.select_dtypes(include=['number']).columns
+df_numeric = df[numeric_cols]
+
+scaler=MinMaxScaler()
+df1=pd.DataFrame(scaler.fit_transform(df_numeric))
+print(df1)
+X_train,X_test,y_train,y_test=train_test_split(x,y,test_size=0.2)
+
+print(X_train)
+print(len(X_train))
+print(X_test)
+print(len(X_test))
+```
 
 
 ## OUTPUT:
-SHOW YOUR OUTPUT HERE
+<img width="980" height="677" alt="image" src="https://github.com/user-attachments/assets/51548a5e-4cdf-43ae-a312-75f9c1e2d26f" />
+
 
 
 ## RESULT:
